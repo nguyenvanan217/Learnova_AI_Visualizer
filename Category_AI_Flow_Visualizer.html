@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learnova AI — 4 Trường Hợp Phân Loại Danh Mục Khi Đăng Video</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 24px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 920px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-head {
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .case-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .pill-green { background: var(--green-bg); color: var(--green); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); }
+    .pill-blue { background: var(--blue-bg); color: var(--blue); }
+
+    .chart-head h2 {
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+
+    .chart-head .example {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .flow-wrap {
+      flex: 1;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>4 Trường Hợp Khi Người Dùng Đăng Video Lên Hệ Thống</h1>
+      <p>Mỗi trường hợp là 1 biểu đồ riêng kèm ví dụ thực tế (không dùng thuật ngữ code phức tạp).</p>
+    </header>
+
+    <div class="charts-grid">
+      <!-- BIỂU ĐỒ 1 -->
+      <article class="chart-card">
+        <div class="chart-head">
+          <span class="case-pill pill-green">Trường hợp 1 · Không cần Admin duyệt</span>
+          <h2>Bài giảng khớp với danh mục Cấp 2 đã có</h2>
+          <p class="example"><strong>Ví dụ:</strong> Hệ thống đang có <strong>An toàn thông tin → https</strong>. Người dùng up video về <strong>HTTPS</strong>.</p>
+        </div>
+        <div class="flow-wrap">
+          <svg viewBox="0 0 520 430" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif">
+            <defs>
+              <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+            </defs>
+
+            <!-- Step 1 -->
+            <rect x="45" y="10" width="430" height="62" rx="31" fill="#2563eb" />
+            <text x="260" y="36" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">1. Người dùng đăng video "Bảo mật HTTPS"</text>
+            <text x="260" y="55" text-anchor="middle" fill="#dbeafe" font-size="12">Chọn "Để AI tự phân loại" (hoặc lỡ chọn nhầm mục Toán)</text>
+
+            <line x1="260" y1="72" x2="260" y2="108" stroke="#475569" stroke-width="2" marker-end="url(#a1)" />
+
+            <!-- Step 2 -->
+            <rect x="35" y="110" width="450" height="68" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+            <text x="260" y="135" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">2. AI đọc nội dung video &amp; đối chiếu</text>
+            <text x="260" y="155" text-anchor="middle" fill="#334155" font-size="12">Thấy nội dung khớp với mục "An toàn thông tin / https" đã có</text>
+
+            <line x1="260" y1="178" x2="260" y2="214" stroke="#475569" stroke-width="2" marker-end="url(#a1)" />
+
+            <!-- Step 3 -->
+            <rect x="35" y="216" width="450" height="68" rx="8" fill="#dcfce7" stroke="#4ade80" stroke-width="1.5" />
+            <text x="260" y="241" text-anchor="middle" fill="#14532d" font-size="13.5" font-weight="700">3. Hệ thống tự gắn thẳng vào mục "https"</text>
+            <text x="260" y="261" text-anchor="middle" fill="#166534" font-size="12">Nếu lúc đăng lỡ chọn nhầm mục khác → AI tự sửa lại cho đúng</text>
+
+            <line x1="260" y1="284" x2="260" y2="320" stroke="#475569" stroke-width="2" marker-end="url(#a1)" />
+
+            <!-- Step 4 -->
+            <rect x="35" y="322" width="450" height="86" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2" />
+            <text x="260" y="349" text-anchor="middle" fill="#15803d" font-size="14" font-weight="700">✓ Hoàn tất (Không gửi qua Admin)</text>
+            <text x="260" y="370" text-anchor="middle" fill="#334155" font-size="12.5">Trên Web bài hiện trạng thái ĐÃ ĐĂNG và có ngay nhãn:</text>
+            <text x="260" y="391" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="700">[ AN TOÀN THÔNG TIN / HTTPS ]</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- BIỂU ĐỒ 2 -->
+      <article class="chart-card">
+        <div class="chart-head">
+          <span class="case-pill pill-amber">Trường hợp 2 · Cần Admin duyệt Cấp 2</span>
+          <h2>Ngành Cha đã có con, nhưng thiếu chuyên đề Con mới</h2>
+          <p class="example"><strong>Ví dụ:</strong> Hệ thống đang có Cha <strong>An toàn thông tin</strong> và Con <strong>https</strong>. Người dùng up video về <strong>XSS</strong>.</p>
+        </div>
+        <div class="flow-wrap">
+          <svg viewBox="0 0 520 510" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif">
+            <defs>
+              <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+            </defs>
+
+            <!-- Step 1 -->
+            <rect x="45" y="10" width="430" height="60" rx="30" fill="#2563eb" />
+            <text x="260" y="35" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">1. Người dùng đăng video "Tấn công XSS"</text>
+            <text x="260" y="54" text-anchor="middle" fill="#dbeafe" font-size="12">Chọn "Để AI tự phân loại" (hoặc chọn nhầm mục khác)</text>
+
+            <line x1="260" y1="70" x2="260" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#a2)" />
+
+            <!-- Step 2 -->
+            <rect x="25" y="102" width="470" height="74" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+            <text x="260" y="126" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">2. AI nhận diện thuộc nhóm "An toàn thông tin"</text>
+            <text x="260" y="146" text-anchor="middle" fill="#334155" font-size="12">Thấy hiện mới chỉ có con "https", chưa có "XSS"</text>
+            <text x="260" y="164" text-anchor="middle" fill="#b91c1c" font-size="11.5" font-weight="700">→ KHÔNG ném bừa lên mục Cha "An toàn thông tin"</text>
+
+            <line x1="260" y1="176" x2="260" y2="206" stroke="#475569" stroke-width="2" marker-end="url(#a2)" />
+
+            <!-- Step 3 -->
+            <rect x="25" y="208" width="470" height="72" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="260" y="232" text-anchor="middle" fill="#92400e" font-size="13.5" font-weight="700">3. Gửi đề xuất tạo mục Con "XSS" sang Admin</text>
+            <text x="260" y="252" text-anchor="middle" fill="#78350f" font-size="12">Bài giảng vẫn lên bình thường, trên Web hiện nhãn vàng:</text>
+            <text x="260" y="270" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="700">[ CHỜ ADMIN DUYỆT DANH MỤC AI ĐỀ XUẤT: XSS ]</text>
+
+            <line x1="260" y1="280" x2="260" y2="310" stroke="#475569" stroke-width="2" marker-end="url(#a2)" />
+
+            <!-- Step 4 Admin -->
+            <rect x="105" y="312" width="310" height="38" rx="6" fill="#1e293b" />
+            <text x="260" y="336" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">4. Admin xử lý tại tab Đề Xuất</text>
+
+            <!-- Left & Right Split -->
+            <path d="M 180 350 L 130 350 L 130 384" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#a2)" />
+            <path d="M 340 350 L 390 350 L 390 384" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#a2)" />
+
+            <!-- Approve Box -->
+            <rect x="15" y="386" width="230" height="106" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5" />
+            <text x="130" y="409" text-anchor="middle" fill="#14532d" font-size="13" font-weight="700">✓ Bấm DUYỆT</text>
+            <text x="130" y="431" text-anchor="middle" fill="#166534" font-size="11.5">Tạo mục Con "XSS" dưới</text>
+            <text x="130" y="448" text-anchor="middle" fill="#166534" font-size="11.5">An toàn thông tin.</text>
+            <text x="130" y="472" text-anchor="middle" fill="#14532d" font-size="11.5" font-weight="700">Bài → AN TOÀN TT / XSS</text>
+
+            <!-- Reject Box -->
+            <rect x="275" y="386" width="230" height="106" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5" />
+            <text x="390" y="409" text-anchor="middle" fill="#991b1b" font-size="13" font-weight="700">✕ Bấm TỪ CHỐI</text>
+            <text x="390" y="431" text-anchor="middle" fill="#7f1d1d" font-size="11.5">Nếu không muốn đẻ thêm mục nhỏ:</text>
+            <text x="390" y="448" text-anchor="middle" fill="#7f1d1d" font-size="11.5">Admin chọn gộp vào mục sẵn có</text>
+            <text x="390" y="472" text-anchor="middle" fill="#991b1b" font-size="11.5" font-weight="700">hoặc tự đặt tên Con mới cho bài</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- BIỂU ĐỒ 3 -->
+      <article class="chart-card">
+        <div class="chart-head">
+          <span class="case-pill pill-amber">Trường hợp 3 · Cần Admin duyệt ngành mới</span>
+          <h2>Bài thuộc lĩnh vực hoàn toàn mới (chưa có Cha nào hợp)</h2>
+          <p class="example"><strong>Ví dụ:</strong> Hệ thống mới chỉ có <strong>CNTT</strong> &amp; <strong>Toán</strong>. Người dùng up video <strong>Thời sự / Văn học</strong>.</p>
+        </div>
+        <div class="flow-wrap">
+          <svg viewBox="0 0 520 510" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif">
+            <defs>
+              <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+            </defs>
+
+            <!-- Step 1 -->
+            <rect x="45" y="10" width="430" height="60" rx="30" fill="#2563eb" />
+            <text x="260" y="35" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">1. Người dùng đăng video "Thời sự tội phạm"</text>
+            <text x="260" y="54" text-anchor="middle" fill="#dbeafe" font-size="12">Chọn "Để AI tự phân loại" (vì tìm không thấy ngành phù hợp)</text>
+
+            <line x1="260" y1="70" x2="260" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#a3)" />
+
+            <!-- Step 2 -->
+            <rect x="25" y="102" width="470" height="74" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+            <text x="260" y="126" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">2. AI thấy không hợp với CNTT hay Toán</text>
+            <text x="260" y="146" text-anchor="middle" fill="#334155" font-size="12">Không ép nhét bừa vào ngành CNTT hay Toán có sẵn.</text>
+            <text x="260" y="164" text-anchor="middle" fill="#1e40af" font-size="11.5" font-weight="700">→ Chưa tự tạo danh mục trước (để tránh tạo rác nếu bài nhảm)</text>
+
+            <line x1="260" y1="176" x2="260" y2="206" stroke="#475569" stroke-width="2" marker-end="url(#a3)" />
+
+            <!-- Step 3 -->
+            <rect x="25" y="208" width="470" height="72" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="260" y="232" text-anchor="middle" fill="#92400e" font-size="13.5" font-weight="700">3. Gửi đề xuất ngành mới sang Admin</text>
+            <text x="260" y="252" text-anchor="middle" fill="#78350f" font-size="12">AI đề xuất tên mới (VD: "Pháp luật và Tội phạm"). Web hiện:</text>
+            <text x="260" y="270" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="700">[ CHỜ ADMIN DUYỆT DANH MỤC AI ĐỀ XUẤT: ... ]</text>
+
+            <line x1="260" y1="280" x2="260" y2="310" stroke="#475569" stroke-width="2" marker-end="url(#a3)" />
+
+            <!-- Step 4 Admin -->
+            <rect x="105" y="312" width="310" height="38" rx="6" fill="#1e293b" />
+            <text x="260" y="336" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">4. Admin quyết định mở ngành mới</text>
+
+            <!-- Split -->
+            <path d="M 180 350 L 130 350 L 130 384" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#a3)" />
+            <path d="M 340 350 L 390 350 L 390 384" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#a3)" />
+
+            <!-- Approve Box -->
+            <rect x="15" y="386" width="230" height="106" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5" />
+            <text x="130" y="409" text-anchor="middle" fill="#14532d" font-size="13" font-weight="700">✓ Bấm DUYỆT</text>
+            <text x="130" y="431" text-anchor="middle" fill="#166534" font-size="11.5">Tạo danh mục mới 1 cấp</text>
+            <text x="130" y="448" text-anchor="middle" fill="#166534" font-size="11.5">theo tên AI gợi ý.</text>
+            <text x="130" y="472" text-anchor="middle" fill="#14532d" font-size="11.5" font-weight="700">Bài → gắn thẳng vào mục này</text>
+
+            <!-- Reject Box -->
+            <rect x="275" y="386" width="230" height="106" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5" />
+            <text x="390" y="409" text-anchor="middle" fill="#991b1b" font-size="13" font-weight="700">✕ Bấm TỪ CHỐI</text>
+            <text x="390" y="431" text-anchor="middle" fill="#7f1d1d" font-size="11.5">Có thể tạo luôn cả Cha + Con</text>
+            <text x="390" y="448" text-anchor="middle" fill="#7f1d1d" font-size="11.5">VD: Cha "Pháp luật" → Con "Tội phạm"</text>
+            <text x="390" y="472" text-anchor="middle" fill="#991b1b" font-size="11.5" font-weight="700">Bài → PHÁP LUẬT / TỘI PHẠM</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- BIỂU ĐỒ 4 -->
+      <article class="chart-card">
+        <div class="chart-head">
+          <span class="case-pill pill-blue">Trường hợp 4 · Ngành mới 1 cấp (chưa tách con)</span>
+          <h2>Ngành đã có dạng 1 cấp (chưa chia mục con bên dưới)</h2>
+          <p class="example"><strong>Ví dụ:</strong> Admin đã duyệt tạo <strong>Văn học</strong> (chỉ có 1 cấp). Người dùng up video <strong>"Phân tích Vợ nhặt"</strong>.</p>
+        </div>
+        <div class="flow-wrap">
+          <svg viewBox="0 0 520 430" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Arial, sans-serif">
+            <defs>
+              <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+              </marker>
+            </defs>
+
+            <!-- Step 1 -->
+            <rect x="45" y="10" width="430" height="62" rx="31" fill="#2563eb" />
+            <text x="260" y="36" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">1. Người dùng đăng video "Phân tích Vợ nhặt"</text>
+            <text x="260" y="55" text-anchor="middle" fill="#dbeafe" font-size="12">Có thể chọn sẵn "Văn học" trên form hoặc để AI tự chọn</text>
+
+            <line x1="260" y1="72" x2="260" y2="108" stroke="#475569" stroke-width="2" marker-end="url(#a4)" />
+
+            <!-- Step 2 -->
+            <rect x="35" y="110" width="450" height="68" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+            <text x="260" y="135" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">2. AI kiểm tra mục "Văn học"</text>
+            <text x="260" y="155" text-anchor="middle" fill="#334155" font-size="12">Thấy "Văn học" chưa chia danh mục con nào nên được gắn trực tiếp</text>
+
+            <line x1="260" y1="178" x2="260" y2="214" stroke="#475569" stroke-width="2" marker-end="url(#a4)" />
+
+            <!-- Step 3 -->
+            <rect x="35" y="216" width="450" height="68" rx="8" fill="#dcfce7" stroke="#4ade80" stroke-width="1.5" />
+            <text x="260" y="241" text-anchor="middle" fill="#14532d" font-size="13.5" font-weight="700">3. Gán thẳng bài vào mục "Văn học"</text>
+            <text x="260" y="261" text-anchor="middle" fill="#166534" font-size="12">Không bắt ép phải đẻ thêm mục con khi mới có ít bài</text>
+
+            <line x1="260" y1="284" x2="260" y2="320" stroke="#475569" stroke-width="2" marker-end="url(#a4)" />
+
+            <!-- Step 4 -->
+            <rect x="35" y="322" width="450" height="86" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2" />
+            <text x="260" y="349" text-anchor="middle" fill="#15803d" font-size="14" font-weight="700">✓ Hoàn tất — Hiện ngay [ VĂN HỌC ]</text>
+            <text x="260" y="370" text-anchor="middle" fill="#334155" font-size="12">Sau này khi mục Văn học có nhiều bài hơn (Nghị luận, Đọc hiểu...),</text>
+            <text x="260" y="388" text-anchor="middle" fill="#334155" font-size="12">Admin/AI tách thêm mục con → Văn học sẽ thành Cha (như Trường hợp 2).</text>
+          </svg>
+        </div>
+      </article>
+    </div>
+  </div>
+</body>
+</html>

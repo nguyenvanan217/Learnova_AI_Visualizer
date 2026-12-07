@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEARNOVA AI - Tuần 5: Báo Cáo Triển Khai & Visual Workflow Dành Cho Người Dạy & Người Học</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        primary: '#6366f1',
+                        accent: '#a855f7',
+                        success: '#10b981',
+                        warning: '#f59e0b',
+                        danger: '#ef4444',
+                        darkBg: '#0b0f19',
+                        cardBg: '#111827',
+                        borderBg: '#1f2937'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-border {
+            background: linear-gradient(60deg, #6366f1, #a855f7, #3b82f6);
+            padding: 1px;
+            border-radius: 1rem;
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.3);
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body class="bg-darkBg text-slate-100 font-sans antialiased min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="border-b border-borderBg bg-cardBg/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-accent flex items-center justify-center text-xl shadow-lg shadow-primary/20">
+                    ⚡
+                </div>
+                <div>
+                    <h1
+                        class="text-base font-extrabold tracking-tight bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                        LEARNOVA AI (V1)
+                    </h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Trạng thái: Hoàn thành 100% (61/61 Tests Pass)
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+
+        <!-- Hero Section -->
+        <section class="text-center max-w-4xl mx-auto space-y-4">
+            <div
+                class="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
+                Tuần 5 – Video-Centric AI Knowledge Engine
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                Trực quan hoá tuần 5
+            </h2>
+        </section>
+
+        <!-- Status Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="p-5 rounded-2xl bg-cardBg border border-borderBg">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Mô hình AI Sử dụng</div>
+                <div class="text-xl font-extrabold text-white mt-1">Groq Free Tier</div>
+                <div class="text-xs text-indigo-400 mt-1 font-mono">Whisper Large v3 + LLaMA-3</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-cardBg border border-borderBg">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Cơ chế Quản lý Key</div>
+                <div class="text-xl font-extrabold text-white mt-1">AI Key Pool Rotation</div>
+                <div class="text-xs text-emerald-400 mt-1">Tự động xoay vòng & Fallback</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-cardBg border border-borderBg">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Kiến trúc Code</div>
+                <div class="text-xl font-extrabold text-white mt-1">Ponytail Rule</div>
+                <div class="text-xs text-purple-400 mt-1">Đánh số Bước 1 &rarr; Bước 5</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-cardBg border border-borderBg">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Kiểm thử Tự động</div>
+                <div class="text-xl font-extrabold text-white mt-1">61 / 61 Passed</div>
+                <div class="text-xs text-emerald-400 mt-1">100% Xanh (Web + API)</div>
+            </div>
+        </div>
+
+        <!-- 1. Visual Architecture Pipeline -->
+        <section class="space-y-6">
+            <div class="border-b border-borderBg pb-3 flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <span class="text-primary">1.</span> Sơ Đồ Kiến Trúc Luồng Xử Lý (Visual Pipeline)
+                    </h3>
+                    <p class="text-xs text-slate-400">Cách các tầng giao tiếp với nhau từ UI Người học &rarr; Backend
+                        Service &rarr; AI Key Pool &rarr; Mô hình AI</p>
+                </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-cardBg border border-borderBg overflow-x-auto glow-effect">
+                <div class="min-w-[800px] flex items-center justify-between gap-4 relative">
+
+                    <!-- Layer 1: Client -->
+                    <div class="flex-1 bg-darkBg/80 p-4 rounded-xl border border-indigo-500/30 text-center space-y-2">
+                        <div class="text-xs font-bold text-indigo-400 uppercase">Tầng Giao Diện (Client)</div>
+                        <div class="space-y-1.5 text-xs text-slate-300">
+                            <div class="p-2 rounded-lg bg-cardBg border border-borderBg font-semibold">
+                                🖥️ Người học: <code class="text-indigo-300">/bai-giang/[id]</code>
+                                <div class="text-[10px] text-slate-400 font-normal">Tóm tắt, Video Chat, Quiz, Chấm bài
+                                </div>
+                            </div>
+                            <div class="p-2 rounded-lg bg-cardBg border border-borderBg font-semibold">
+                                ⚙️ Quản trị: <code class="text-purple-300">/ai-center</code>
+                                <div class="text-[10px] text-slate-400 font-normal">Nút "+ Thêm Nguồn Sức Mạnh" nạp key
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-500 font-bold">&rarr;</div>
+
+                    <!-- Layer 2: API Controller & Route -->
+                    <div class="flex-1 bg-darkBg/80 p-4 rounded-xl border border-blue-500/30 text-center space-y-2">
+                        <div class="text-xs font-bold text-blue-400 uppercase">Tầng Điều Khiển (Controller)</div>
+                        <div class="space-y-1.5 text-xs text-slate-300">
+                            <div class="p-2 rounded-lg bg-cardBg border border-borderBg">
+                                <span class="font-bold text-blue-300">videoAiController.ts</span>
+                                <div class="text-[10px] text-slate-400">Nhận params, validate và điều phối không ôm đồm
+                                    logic</div>
+                            </div>
+                            <div class="p-1.5 rounded-lg bg-cardBg/60 text-[11px] text-slate-400 font-mono">
+                                protectRoute + checkIsAdmin
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-500 font-bold">&rarr;</div>
+
+                    <!-- Layer 3: Ponytail Service -->
+                    <div class="flex-1 bg-darkBg/80 p-4 rounded-xl border border-purple-500/30 text-center space-y-2">
+                        <div class="text-xs font-bold text-purple-400 uppercase">Lõi Nghiệp Vụ (Ponytail Service)</div>
+                        <div class="space-y-1.5 text-xs text-slate-300">
+                            <div class="p-2 rounded-lg bg-cardBg border border-borderBg">
+                                <span class="font-bold text-purple-300">videoAiService.ts</span>
+                                <div class="text-[10px] text-emerald-400 font-mono">// Bước 1: Kiểm tra CSDL</div>
+                                <div class="text-[10px] text-emerald-400 font-mono">// Bước 2: Lấy dữ liệu / gọi AI
+                                </div>
+                                <div class="text-[10px] text-emerald-400 font-mono">// Bước 3: Lưu và phản hồi</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-500 font-bold">&rarr;</div>
+
+                    <!-- Layer 4: AI Key Pool & Provider -->
+                    <div class="flex-1 bg-darkBg/80 p-4 rounded-xl border border-emerald-500/30 text-center space-y-2">
+                        <div class="text-xs font-bold text-emerald-400 uppercase">Bộ Điều Phối Key & AI</div>
+                        <div class="space-y-1.5 text-xs text-slate-300">
+                            <div class="p-2 rounded-lg bg-cardBg border border-borderBg">
+                                <span class="font-bold text-emerald-300">aiKeyManager.ts</span>
+                                <div class="text-[10px] text-slate-400">Đọc bảng <code
+                                        class="text-indigo-300">ai_key_pool</code></div>
+                                <div class="text-[10px] text-slate-400">Load balance & Tự động xoay tua</div>
+                            </div>
+                            <div
+                                class="p-2 rounded-lg bg-emerald-950/40 border border-emerald-500/20 text-[11px] text-emerald-300 font-semibold">
+                                🤖 Groq Free Tier Engine
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Detailed 7 AI Features Matrix -->
+        <section class="space-y-6">
+            <div class="border-b border-borderBg pb-3">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <span class="text-primary">2.</span> Chi Tiết 7 Chức Năng AI Đã Triển Khai (Tuần 5)
+                </h3>
+                <p class="text-xs text-slate-400">Bảng đối chiếu yêu cầu môn học, hàm xử lý mã nguồn và trải nghiệm
+                    người dùng</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                <!-- Feature 1 & 2 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-borderBg space-y-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="step-badge bg-primary/20 text-primary border border-primary/30">01</span>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Phân Tích Video & Bóc Băng Whisper</h4>
+                                <span class="text-xs font-mono text-indigo-400">analyzeVideoAiService()</span>
+                            </div>
+                        </div>
+                        <span
+                            class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Hoàn
+                            thành</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Thu nhận âm thanh từ video Cloudinary, gọi mô hình Whisper Large V3 để bóc băng lời thoại (ASR),
+                        lưu transcript và chuyển đổi trạng thái bài giảng sang <code
+                            class="text-emerald-400">PUBLISHED</code>.
+                    </p>
+                    <div class="p-3 rounded-xl bg-darkBg border border-borderBg text-xs text-slate-400">
+                        <strong class="text-slate-200">Luồng Ponytail:</strong> Bước 1: Kiểm tra video &rarr; Bước 2:
+                        Gọi Whisper bóc băng &rarr; Bước 3: Tóm tắt & Trích xuất JSON &rarr; Bước 4: Lưu vào bảng <code
+                            class="text-indigo-300">video_ai_contents</code> &rarr; Bước 5: Cập nhật status.
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-cardBg border border-borderBg space-y-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span
+                                class="step-badge bg-purple-500/20 text-purple-400 border border-purple-500/30">02</span>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Tóm Tắt Nội Dung & Rút Trích Từ Khóa</h4>
+                                <span class="text-xs font-mono text-purple-400">Tab "Tóm tắt" tại /bai-giang/[id]</span>
+                            </div>
+                        </div>
+                        <span
+                            class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Hoàn
+                            thành</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        AI tóm tắt cô đọng 3-5 ý chính, trích xuất bộ từ khóa hashtags nổi bật (#React Hooks, #Side
+                        Effects, #Cleanup) và 3 điểm cốt lõi bài học (Key Takeaways) giúp người học nắm bắt nhanh.
+                    </p>
+                    <div class="p-3 rounded-xl bg-darkBg border border-borderBg text-xs text-slate-400">
+                        <strong class="text-slate-200">Giao diện người học:</strong> Badges từ khóa có thể nhấp chuột,
+                        thẻ phân tích chi tiết và đề xuất độ tin cậy danh mục.
+                    </div>
+                </div>
+
+                <!-- Feature 3 & 4 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-borderBg space-y-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="step-badge bg-blue-500/20 text-blue-400 border border-blue-500/30">03</span>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Phân Chia Chương Đoạn Theo Timestamp</h4>
+                                <span class="text-xs font-mono text-blue-400">generateVideoChaptersService()</span>
+                            </div>
+                        </div>
+                        <span
+                            class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Hoàn
+                            thành</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        AI tự động chia video theo các mốc thời gian logic (Start - End) kèm tiêu đề và tóm tắt ngắn cho
+                        từng phân đoạn. Người học bấm vào chương nào, video preview lập tức nhảy đến mốc thời gian đó
+                        (00:00, 05:30, 12:10).
+                    </p>
+                    <div class="p-3 rounded-xl bg-darkBg border border-borderBg text-xs text-slate-400">
+                        <strong class="text-slate-200">Lưu trữ:</strong> Bảng <code
+                            class="text-indigo-300">video_chapters</code> (video_id, title, start_second, end_second,
+                        summary).
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-cardBg border border-borderBg space-y-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="step-badge bg-amber-500/20 text-amber-400 border border-amber-500/30">04</span>
+                            <div>
+                                <h4 class="font-bold text-white text-base">AI Đề Xuất Phân Loại Danh Mục Bài Giảng</h4>
+                                <span class="text-xs font-mono text-amber-400">suggestCategoryAiService()</span>
+                            </div>
+                        </div>
+                        <span
+                            class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Hoàn
+                            thành</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Dựa trên transcript và tiêu đề bài giảng, AI đề xuất phân loại bài vào cây danh mục đa tầng phù
+                        hợp nhất, tính toán độ tin cậy (%) và đưa ra lý do giải thích chi tiết, lưu vào bảng <code
+                            class="text-indigo-300">category_suggestions</code>.
+                    </p>
+                    <div class="p-3 rounded-xl bg-darkBg border border-borderBg text-xs text-slate-400">
+                        <strong class="text-slate-200">Hiển thị:</strong> Card đề xuất phân loại với badge "Độ tin cậy:
+                        96%" trực tiếp trên tab Tóm tắt của bài học.
+                    </div>
+                </div>
+
+                <!-- Feature 5 & 6 & 7 -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-borderBg space-y-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span
+                                class="step-badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">05</span>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Hỏi Đáp Ngữ Cảnh Video (Contextual Chat)</h4>
+                                <span class="text-xs font-mono text-emerald-400">chatWithVideoContextService()</span>
+                            </div>
+                        </div>
+                        <span
+                            class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Hoàn
+                            thành</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Người học trò chuyện với AI bám sát nội dung bài giảng. AI trích dẫn chính xác mốc thời gian xem
+                        trong video kèm nút click nhảy đến timestamp. Hỗ trợ câu hỏi gợi ý nhanh (Quick prompts) và sao
+                        chép liên kết chia sẻ hội thoại.
+                    </p>
+                    <div class="p-3 rounded-xl bg-darkBg border border-borderBg text-xs text-slate-400">
+                        <strong class="text-slate-200">Tương tác:</strong> Bấm câu hỏi gợi ý &rarr; AI trả lời &rarr;
+                        Bấm "Xem nội dung tại 05:30" &rarr; Video player cập nhật tức thì.
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-cardBg border border-borderBg space-y-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="step-badge bg-rose-500/20 text-rose-400 border border-rose-500/30">06 &
+                                07</span>
+                            <div>
+                                <h4 class="font-bold text-white text-base">Tạo Quiz & AI Chấm Điểm Tự Luận</h4>
+                                <span class="text-xs font-mono text-rose-400">generateQuizAiService() +
+                                    evaluateEssayAiService()</span>
+                            </div>
+                        </div>
+                        <span
+                            class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Hoàn
+                            thành</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Tự động sinh bộ đề thi gồm Trắc nghiệm (A, B, C, D) và Tự luận. Khi nộp bài: Trắc nghiệm được
+                        chấm tự động có giải thích vì sao đúng; Tự luận được AI chấm theo Rubric biểu điểm, chỉ ra Điểm
+                        mạnh, Gợi ý cải thiện và liên kết timestamp bài giảng.
+                    </p>
+                    <div class="p-3 rounded-xl bg-darkBg border border-borderBg text-xs text-slate-400">
+                        <strong class="text-slate-200">Tiện ích người học:</strong> Có nút "Điền câu trả lời mẫu (Mock)"
+                        giúp thử nghiệm quy trình chấm điểm 1-click ngay mà không cần tốn thời gian gõ text.
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. Error Handling & State Transition (Originated from Week 4 QC-04) -->
+        <section class="space-y-6">
+            <div class="border-b border-borderBg pb-3">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <span class="text-primary">3.</span> Cơ Chế Xử Lý Lỗi & Quản Lý Trạng Thái Bài Giảng (Lesson Error
+                    Handling & Recovery Flow)
+                </h3>
+                <p class="text-xs text-slate-400">Quy trình xử lý sự cố thực tế khi bài giảng gặp lỗi (Error Breakdown,
+                    Root Cause Analysis & Instant Recovery)</p>
+            </div>
+
+            <!-- Callout: Giải thích rõ ràng nguồn gốc QC-04 cho Dev khác / Giảng viên -->
+            <div class="p-5 rounded-2xl bg-indigo-950/40 border border-indigo-500/40 space-y-3 shadow-lg">
+                <div class="flex items-center gap-2.5 text-indigo-300 font-bold text-sm">
+                    <span class="p-1 rounded-lg bg-indigo-500/20 text-indigo-400 text-xs">💡 BỐI CẢNH & NGUỒN GỐC</span>
+                    <span>Tại sao có feature xử lý lỗi này? (Giải mã mã kiểm thử "QC-04")</span>
+                </div>
+                <div class="text-xs text-slate-300 leading-relaxed space-y-2">
+                    <p>
+                        • <strong>"QC-04" là gì?</strong> Đây là mã định danh kịch bản kiểm tra chất lượng số 04
+                        (Quality Check #04) được quy định trong tài liệu kiểm thử hồi quy của <em>Tuần 4: Quản lý bài
+                            giảng người đăng (Owned Lesson Management)</em>. Kịch bản yêu cầu: <em>"Khi một bài giảng
+                            gặp sự cố trong quá trình xử lý, hệ thống phải cung cấp giao diện hiển thị lỗi và luồng phục
+                            hồi (Recovery Flow) để người dùng không bị bế tắc."</em>
+                    </p>
+                    <p>
+                        • <strong>Tại sao Tuần 5 (Tích hợp AI) lại hoàn thiện tính năng này?</strong> Trong Tuần 5, toàn
+                        bộ bài giảng được đưa qua pipeline AI thực tế (Whisper ASR bóc băng âm thanh, trích xuất
+                        transcript, phân tích tóm tắt). Khi âm thanh video có chất lượng quá kém (quá nhỏ hoặc tạp âm
+                        lớn), Whisper không thể nhận dạng. Để mang lại trải nghiệm chuyên nghiệp, hệ thống đã:
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 font-mono text-[11px]">
+                        <div class="p-2 rounded-lg bg-darkBg border border-borderBg text-slate-300">
+                            1. Mã lỗi chuẩn hóa:<br><span class="text-red-400 font-bold">TRANSCRIPTION_AUDIO_LOW</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-darkBg border border-borderBg text-slate-300">
+                            2. Nguyên nhân thực tế:<br><span class="text-amber-300">Âm thanh nhỏ / nhiều tạp âm</span>
+                        </div>
+                        <div class="p-2 rounded-lg bg-darkBg border border-borderBg text-slate-300">
+                            3. Phục hồi 2 cơ chế:<br><span class="text-emerald-300">In-place Retry & Re-upload</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- State Transition Visual Diagram -->
+            <div class="p-5 rounded-2xl bg-cardBg border border-borderBg space-y-3">
+                <div class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+                    <span>Sơ đồ Chuyển Trạng Thái & Cơ Chế Phục Hồi (State Transition Flow)</span>
+                </div>
+                <div
+                    class="flex flex-col md:flex-row items-center justify-between gap-3 p-4 rounded-xl bg-darkBg border border-borderBg text-center">
+                    <div class="flex-1 p-3 rounded-lg bg-red-500/10 border border-red-500/30">
+                        <div class="text-xs font-bold text-red-400">1. ERROR (Cần thử lại)</div>
+                        <div class="text-[10px] text-slate-400 mt-1">Lỗi: TRANSCRIPTION_AUDIO_LOW</div>
+                    </div>
+                    <div class="text-slate-500 font-bold">&rarr; Bấm "Xử lý lại ngay" &rarr;</div>
+                    <div class="flex-1 p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">
+                        <div class="text-xs font-bold text-amber-400">2. PROCESSING (Đang xử lý)</div>
+                        <div class="text-[10px] text-slate-400 mt-1">Whisper ASR &rarr; Summarize &rarr; Quiz</div>
+                    </div>
+                    <div class="text-slate-500 font-bold">&rarr; Tự động hoàn tất (3.5s) &rarr;</div>
+                    <div class="flex-1 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
+                        <div class="text-xs font-bold text-emerald-400">3. PUBLISHED (Đã đăng)</div>
+                        <div class="text-[10px] text-slate-400 mt-1">Sẵn sàng xem & học tương tác</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Trạng Thái Chi Tiết -->
+            <div class="p-6 rounded-2xl bg-cardBg border border-borderBg space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-red-500/10 border border-red-500/30 space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-red-400 flex items-center gap-1.5">
+                            🔴 Trạng thái: ERROR ("Cần thử lại")
+                        </div>
+                        <p class="text-xs text-slate-300">
+                            <strong>Nguyên nhân cụ thể:</strong> Mã lỗi <code
+                                class="text-red-300">TRANSCRIPTION_AUDIO_LOW</code> do âm thanh video quá nhỏ hoặc lẫn
+                            nhiều tạp âm, Whisper không thể trích xuất transcript.
+                        </p>
+                        <p class="text-[11px] text-slate-400">
+                            <strong>Khắc phục:</strong> Cung cấp 2 lựa chọn: (1) Bấm "Xử lý lại ngay" in-place, hoặc (2)
+                            Mở modal tải tệp video mới thay thế.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2">
+                        <div
+                            class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                            🟡 Trạng thái: PROCESSING ("Đang xử lý")
+                        </div>
+                        <p class="text-xs text-slate-300">
+                            <strong>Tiến trình thực tế:</strong> Đang trích xuất audio và nhận dạng giọng nói với
+                            Whisper (giai đoạn 1/3) &rarr; sinh chương đoạn (giai đoạn 2/3) &rarr; tạo đề ôn tập (giai
+                            đoạn 3/3).
+                        </p>
+                        <p class="text-[11px] text-slate-400">
+                            Hiển thị tiến độ rõ ràng giúp người đăng bài yên tâm theo dõi.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
+                        <div
+                            class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                            🟢 Trạng thái: PUBLISHED ("Đã đăng")
+                        </div>
+                        <p class="text-xs text-slate-300">
+                            <strong>Hoàn tất thành công:</strong> Video đã lưu trên Cloudinary, nội dung phân tích AI đã
+                            sẵn sàng, xuất hiện công khai trên trang Khám phá bài giảng.
+                        </p>
+                        <p class="text-[11px] text-slate-400">
+                            Đường dẫn nút chuyển thành "Xem bài giảng" để vào học ngay.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Step-by-Step Verification Checklist for Teacher & Student -->
+        <section class="space-y-6">
+            <div class="border-b border-borderBg pb-3">
+                <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                    <span class="text-primary">4.</span> Kế Hoạch QC Kiểm Thử Trực Quan (Checklist Tuần 5)
+                </h3>
+                <p class="text-xs text-slate-400">Bảng đối chiếu kịch bản kiểm thử chất lượng (TC-W5-01 đến TC-W5-06)
+                    chuẩn hóa, không gây nhầm lẫn</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-borderBg bg-cardBg">
+                <table class="w-full text-left text-xs">
+                    <thead
+                        class="bg-darkBg text-slate-300 uppercase tracking-wider text-[11px] border-b border-borderBg">
+                        <tr>
+                            <th class="p-4">Mã Test Case</th>
+                            <th class="p-4">Tính năng cần kiểm tra</th>
+                            <th class="p-4">Đường dẫn (URL)</th>
+                            <th class="p-4">Thao tác người dùng</th>
+                            <th class="p-4">Kết quả mong đợi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-borderBg text-slate-300">
+                        <tr class="hover:bg-darkBg/50">
+                            <td class="p-4 font-bold text-indigo-400 whitespace-nowrap">TC-W5-01</td>
+                            <td class="p-4 font-semibold text-white">Lọc Danh Mục Không Trùng Lặp</td>
+                            <td class="p-4 font-mono text-slate-400">/bai-giang</td>
+                            <td class="p-4">Quan sát thanh danh mục bên trái trên desktop</td>
+                            <td class="p-4 text-emerald-400">Đã xóa bỏ chữ "Lọc theo danh mục" thừa; chỉ còn nút "Tất cả
+                                danh mục" và các nhánh con rõ ràng.</td>
+                        </tr>
+                        <tr class="hover:bg-darkBg/50">
+                            <td class="p-4 font-bold text-indigo-400 whitespace-nowrap">
+                                TC-W5-02<br>
+                                <span class="text-[10px] text-slate-500 font-normal">(Kế thừa QC-04 Tuần 4)</span>
+                            </td>
+                            <td class="p-4 font-semibold text-white">Xử Lý Lỗi & Phục Hồi Bài Giảng</td>
+                            <td class="p-4 font-mono text-slate-400">/bai-giang-cua-toi</td>
+                            <td class="p-4">Trang 2: tìm bài "Bố cục báo cáo nghiên cứu", bấm "Xử lý lại ngay" hoặc "Thử
+                                lại"</td>
+                            <td class="p-4 text-emerald-400">Thấy mã lỗi TRANSCRIPTION_AUDIO_LOW; bấm thử lại chuyển
+                                sang "Đang xử lý" rồi tự động chuyển "Đã đăng".</td>
+                        </tr>
+                        <tr class="hover:bg-darkBg/50">
+                            <td class="p-4 font-bold text-indigo-400 whitespace-nowrap">TC-W5-03</td>
+                            <td class="p-4 font-semibold text-white">Tóm Tắt & Từ Khóa AI</td>
+                            <td class="p-4 font-mono text-slate-400">/bai-giang/react-hooks</td>
+                            <td class="p-4">Mở tab "Tóm tắt"</td>
+                            <td class="p-4 text-emerald-400">Xuất hiện các badge #React Hooks, #useState, 3 Key
+                                Takeaways và Đề xuất phân loại (độ tin cậy 96%).</td>
+                        </tr>
+                        <tr class="hover:bg-darkBg/50">
+                            <td class="p-4 font-bold text-indigo-400 whitespace-nowrap">TC-W5-04</td>
+                            <td class="p-4 font-semibold text-white">Hỏi Đáp AI Theo Ngữ Cảnh Video</td>
+                            <td class="p-4 font-mono text-slate-400">/bai-giang/react-hooks</td>
+                            <td class="p-4">Tab "Hỏi đáp" &rarr; Bấm câu hỏi gợi ý "Làm thế nào để tránh memory leak?"
+                            </td>
+                            <td class="p-4 text-emerald-400">AI phản hồi chuẩn xác kèm nút "Xem nội dung tại 05:30". Bấm
+                                nút thì video preview nhảy đến 05:30.</td>
+                        </tr>
+                        <tr class="hover:bg-darkBg/50">
+                            <td class="p-4 font-bold text-indigo-400 whitespace-nowrap">TC-W5-05</td>
+                            <td class="p-4 font-semibold text-white">Làm Quiz & AI Chấm Tự Luận</td>
+                            <td class="p-4 font-mono text-slate-400">/bai-giang/react-hooks</td>
+                            <td class="p-4">Tab "Quiz" &rarr; Chọn đáp án A &rarr; Bấm "Điền câu trả lời mẫu" &rarr; Bấm
+                                "Nộp bài & Nhận chấm điểm"</td>
+                            <td class="p-4 text-emerald-400">Trắc nghiệm hiện tick xanh/giải thích; Tự luận hiện điểm
+                                9.5/10, nhận xét điểm mạnh & góp ý cải thiện.</td>
+                        </tr>
+                        <tr class="hover:bg-darkBg/50">
+                            <td class="p-4 font-bold text-indigo-400 whitespace-nowrap">TC-W5-06</td>
+                            <td class="p-4 font-semibold text-white">Quản Trị AI Key Pool Xoay Vòng</td>
+                            <td class="p-4 font-mono text-slate-400">localhost:5173/ai-center</td>
+                            <td class="p-4">Đăng nhập tài khoản admin &rarr; Bấm nút "+ Thêm Nguồn Sức Mạnh" &rarr; Dán
+                                key Groq</td>
+                            <td class="p-4 text-emerald-400">Key được lưu vào bảng ai_key_pool; hệ thống chuyển từ 0/0
+                                sang 1/1 KEYS ACTIVE (ONLINE).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-borderBg py-6 text-center text-xs text-slate-500">
+        © 2026 LEARNOVA AI (V1) · Dự Án Nền Tảng Tri Thức Video Ứng Dụng AI · Chuẩn Ponytail Fresher &rarr; Intern
+    </footer>
+
+</body>
+
+</html>

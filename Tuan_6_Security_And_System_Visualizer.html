@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEARNOVA AI - Tuần 6: Sơ Đồ Trực Quan Hóa Kiến Trúc Bảo Mật & Quản Trị Hệ Thống</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        primary: '#6366f1',
+                        accent: '#a855f7',
+                        success: '#10b981',
+                        warning: '#f59e0b',
+                        danger: '#ef4444',
+                        darkBg: '#0b0f19',
+                        cardBg: '#111827',
+                        borderBg: '#1f2937'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-border {
+            background: linear-gradient(60deg, #6366f1, #a855f7, #3b82f6);
+            padding: 1px;
+            border-radius: 1rem;
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.25);
+        }
+
+        .glow-shield {
+            box-shadow: 0 0 35px -5px rgba(16, 185, 129, 0.2);
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+    </style>
+</head>
+
+<body class="bg-darkBg text-slate-100 font-sans antialiased min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="border-b border-borderBg bg-cardBg/90 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-indigo-600 flex items-center justify-center text-xl shadow-lg shadow-emerald-500/20">
+                    🛡️
+                </div>
+                <div>
+                    <h1
+                        class="text-base font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
+                        LEARNOVA AI (V1)
+                    </h1>
+                    <p class="text-[11px] text-slate-400">Đặc tả kỹ thuật kiến trúc bảo mật & vận hành hệ thống &bull; Tuần 6</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span
+                    class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Tuần 6: Bảo Mật & Hoàn Thiện Hệ Thống
+                </span>
+                <span class="px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-primary/20 text-indigo-300 border border-primary/30">
+                    Clean Architecture &bull; YAGNI
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+
+        <!-- Hero Section -->
+        <section class="text-center max-w-4xl mx-auto space-y-4">
+            <div
+                class="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                Lớp Phòng Thủ Đa Tầng &bull; Zero Unrequested Abstractions &bull; Strict RBAC
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                Sơ Đồ Trực Quan Hóa Luồng Code Tuần 6
+            </h2>
+            <p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-3xl mx-auto">
+                Bản đồ kiến trúc tổng quan mô tả chi tiết luồng xử lý 
+                <strong class="text-slate-200">Bảo mật (Security Defense)</strong>, 
+                <strong class="text-slate-200">Xác thực & Thu hồi phiên (Authentication & Token Revocation)</strong>, 
+                <strong class="text-slate-200">Nhật ký kiểm toán (Audit Logging)</strong> và 
+                <strong class="text-slate-200">Phân hệ Quản trị (Admin Video & Category Management)</strong>.
+            </p>
+        </section>
+
+        <!-- Status Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-2xl bg-cardBg border border-borderBg hover:border-emerald-500/40 transition-colors">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Cơ Chế Xác Thực</div>
+                <div class="text-xl font-extrabold text-white mt-1">JWT + Token Revocation</div>
+                <div class="text-xs text-emerald-400 mt-1 font-mono">users.token_version + BLOCKED check</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-cardBg border border-borderBg hover:border-indigo-500/40 transition-colors">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Lớp Bảo Vệ Đầu Vào</div>
+                <div class="text-xl font-extrabold text-white mt-1">Helmet & Pure Validators</div>
+                <div class="text-xs text-indigo-400 mt-1">Anti-Clickjacking + CSP + Format Check</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-cardBg border border-borderBg hover:border-purple-500/40 transition-colors">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Nhật Ký Kiểm Toán</div>
+                <div class="text-xl font-extrabold text-white mt-1">Admin Audit Log (IP Track)</div>
+                <div class="text-xs text-purple-400 mt-1 font-mono">admin_audit_logs kèm IP client</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-cardBg border border-borderBg hover:border-amber-500/40 transition-colors">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Quản Trị Hệ Thống</div>
+                <div class="text-xl font-extrabold text-white mt-1">Users + Videos + Categories</div>
+                <div class="text-xs text-amber-400 mt-1">Duyệt đề xuất AI (Category Suggestions)</div>
+            </div>
+        </div>
+
+        <!-- 1. Pipeline Phòng Thủ Toàn Diện (Defense-in-Depth) -->
+        <section class="space-y-6">
+            <div class="border-b border-borderBg pb-3 flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <span class="text-emerald-400">1.</span> Kiến Trúc Phòng Thủ Đa Tầng (Defense-in-Depth Pipeline)
+                    </h3>
+                    <p class="text-xs text-slate-400">Quy trình thẩm định request qua 6 trạm kiểm soát kỹ thuật trước khi thao tác CSDL</p>
+                </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-cardBg border border-borderBg overflow-x-auto glow-shield">
+                <div class="min-w-[960px] flex items-stretch justify-between gap-3 text-xs">
+
+                    <!-- Trạm 1: Client Request -->
+                    <div class="flex-1 bg-darkBg/90 p-4 rounded-xl border border-slate-700 flex flex-col justify-between space-y-2">
+                        <div>
+                            <span class="step-badge bg-slate-700 text-slate-200 mb-1">0</span>
+                            <div class="font-bold text-slate-200 uppercase mt-1">Client Inbound</div>
+                            <p class="text-[11px] text-slate-400 mt-1">Giao tiếp HTTP từ Web Client hoặc Admin Dashboard</p>
+                        </div>
+                        <div class="p-2 rounded bg-cardBg border border-borderBg font-mono text-[10px] text-slate-300">
+                            Authorization: Bearer<br>Content-Type: JSON/Form<br>X-Forwarded-For IP
+                        </div>
+                    </div>
+
+                    <div class="flex items-center text-slate-500 font-bold">&rarr;</div>
+
+                    <!-- Trạm 2: Helmet & Rate Limit -->
+                    <div class="flex-1 bg-darkBg/90 p-4 rounded-xl border border-blue-500/30 flex flex-col justify-between space-y-2">
+                        <div>
+                            <span class="step-badge bg-blue-500/20 text-blue-400 mb-1">1</span>
+                            <div class="font-bold text-blue-400 uppercase mt-1">HTTP Shield & Rate Limit</div>
+                            <p class="text-[11px] text-slate-400 mt-1">Bảo vệ tầng mạng và chống tấn công brute-force</p>
+                        </div>
+                        <div class="space-y-1 font-mono text-[10px]">
+                            <div class="p-1.5 rounded bg-blue-950/40 border border-blue-800/40 text-blue-300">
+                                🛡️ <strong>helmet()</strong><br>Anti-Clickjacking (X-Frame-Options: SAMEORIGIN)
+                            </div>
+                            <div class="p-1.5 rounded bg-cardBg border border-borderBg text-slate-300">
+                                ⏱️ <strong>express-rate-limit</strong><br>Ngăn chặn DoS / Spam request
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center text-slate-500 font-bold">&rarr;</div>
+
+                    <!-- Trạm 3: Auth & Token Revocation -->
+                    <div class="flex-1 bg-darkBg/90 p-4 rounded-xl border border-emerald-500/30 flex flex-col justify-between space-y-2">
+                        <div>
+                            <span class="step-badge bg-emerald-500/20 text-emerald-400 mb-1">2</span>
+                            <div class="font-bold text-emerald-400 uppercase mt-1">JWT & Session State</div>
+                            <p class="text-[11px] text-slate-400 mt-1">Xác thực token và thu hồi phiên tức thời</p>
+                        </div>
+                        <div class="space-y-1 font-mono text-[10px]">
+                            <div class="p-1.5 rounded bg-emerald-950/40 border border-emerald-800/40 text-emerald-300">
+                                🔑 <strong>protectRoute</strong><br>Verify Access Token signature
+                            </div>
+                            <div class="p-1.5 rounded bg-cardBg border border-borderBg text-amber-300">
+                                🛑 <strong>token_version</strong><br>Vô hiệu hóa phiên khi Logout
+                            </div>
+                            <div class="p-1.5 rounded bg-cardBg border border-borderBg text-red-300">
+                                🚫 <strong>status == ACTIVE</strong><br>Chặn truy cập tài khoản BLOCKED
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center text-slate-500 font-bold">&rarr;</div>
+
+                    <!-- Trạm 4: RBAC Authorization -->
+                    <div class="flex-1 bg-darkBg/90 p-4 rounded-xl border border-purple-500/30 flex flex-col justify-between space-y-2">
+                        <div>
+                            <span class="step-badge bg-purple-500/20 text-purple-400 mb-1">3</span>
+                            <div class="font-bold text-purple-400 uppercase mt-1">Phân Quyền RBAC</div>
+                            <p class="text-[11px] text-slate-400 mt-1">Kiểm soát phân quyền theo vai trò (Role-Based Access Control)</p>
+                        </div>
+                        <div class="space-y-1 font-mono text-[10px]">
+                            <div class="p-1.5 rounded bg-purple-950/40 border border-purple-800/40 text-purple-300">
+                                👤 <strong>ROLE: USER</strong><br>Chỉ truy xuất tài nguyên cá nhân / public
+                            </div>
+                            <div class="p-1.5 rounded bg-purple-950/40 border border-purple-800/40 text-purple-200">
+                                👑 <strong>checkIsAdmin</strong><br>role.toLowerCase() === 'admin'
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center text-slate-500 font-bold">&rarr;</div>
+
+                    <!-- Trạm 5: Input Validation -->
+                    <div class="flex-1 bg-darkBg/90 p-4 rounded-xl border border-indigo-500/30 flex flex-col justify-between space-y-2">
+                        <div>
+                            <span class="step-badge bg-indigo-500/20 text-indigo-400 mb-1">4</span>
+                            <div class="font-bold text-indigo-400 uppercase mt-1">Input Validation</div>
+                            <p class="text-[11px] text-slate-400 mt-1">Làm sạch và kiểm tra cấu trúc dữ liệu đầu vào</p>
+                        </div>
+                        <div class="space-y-1 font-mono text-[10px]">
+                            <div class="p-1.5 rounded bg-cardBg border border-borderBg text-slate-300">
+                                📝 <strong>videoValidator</strong><br>Title length, Media URL, Visibility
+                            </div>
+                            <div class="p-1.5 rounded bg-cardBg border border-borderBg text-slate-300">
+                                🏷️ <strong>categoryValidator</strong><br>Name syntax, Slug uniqueness, ParentID
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center text-slate-500 font-bold">&rarr;</div>
+
+                    <!-- Trạm 6: Audit Log & Database -->
+                    <div class="flex-1 bg-darkBg/90 p-4 rounded-xl border border-amber-500/30 flex flex-col justify-between space-y-2">
+                        <div>
+                            <span class="step-badge bg-amber-500/20 text-amber-400 mb-1">5</span>
+                            <div class="font-bold text-amber-400 uppercase mt-1">Execution & Audit</div>
+                            <p class="text-[11px] text-slate-400 mt-1">Thực thi nghiệp vụ CSDL và ghi nhận audit trail</p>
+                        </div>
+                        <div class="space-y-1 font-mono text-[10px]">
+                            <div class="p-1.5 rounded bg-amber-950/40 border border-amber-800/40 text-amber-300">
+                                📜 <strong>admin_audit_logs</strong><br>admin_id, action, target, IP address
+                            </div>
+                            <div class="p-1.5 rounded bg-cardBg border border-borderBg text-emerald-400">
+                                💾 <strong>Sequelize ORM</strong><br>MySQL 16 core tables
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Chuẩn Hóa Kiến Trúc Tuyến Tính (Linear Architecture Pattern) -->
+        <section class="space-y-6">
+            <div class="border-b border-borderBg pb-3 flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <span class="text-primary">2.</span> Chuẩn Hóa Kiến Trúc Tuyến Tính (Linear Architecture Pattern & YAGNI)
+                    </h3>
+                    <p class="text-xs text-slate-400">Mô hình phân lớp tường minh, loại bỏ các tầng trung gian trừu tượng thừa, tối ưu khả năng truy vết và bảo trì</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <!-- Left: 3 Chặng Tuyến Tính -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-borderBg space-y-4">
+                    <h4 class="font-bold text-slate-200 flex items-center gap-2 text-sm uppercase tracking-wide">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        Luồng Thực Thi Tuyến Tính 3 Chặng (Linear Execution Flow)
+                    </h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Luồng nghiệp vụ được thiết kế thẳng hàng từ Endpoint đến CSDL. Tránh phân tán logic qua các mẫu Factory hoặc Repository không được yêu cầu.
+                    </p>
+
+                    <div class="space-y-3 text-xs">
+                        <div class="p-3 rounded-xl bg-darkBg border border-slate-700/60 flex items-start gap-3">
+                            <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 font-mono font-bold shrink-0">1. Route</span>
+                            <div>
+                                <strong class="text-slate-200">Định tuyến HTTP Method & Middleware gắn kết</strong>
+                                <p class="text-slate-400 text-[11px] mt-0.5 font-mono">adminRouter.delete('/videos/:id', protectRoute, checkIsAdmin, deleteAdminVideoController);</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-darkBg border border-slate-700/60 flex items-start gap-3">
+                            <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 font-mono font-bold shrink-0">2. Controller</span>
+                            <div>
+                                <strong class="text-slate-200">Bóc tách HTTP context, kiểm tra validation và trả envelope JSON</strong>
+                                <p class="text-slate-400 text-[11px] mt-0.5">Không chứa logic nghiệp vụ nặng; ủy quyền cho Service và đóng gói HTTP response chuẩn qua <code>sendResponse</code>.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-darkBg border border-slate-700/60 flex items-start gap-3">
+                            <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-400 font-mono font-bold shrink-0">3. Service</span>
+                            <div>
+                                <strong class="text-slate-200">Lõi nghiệp vụ tuần tự hóa theo từng chặng (// Bước 1 &rarr; Bước N)</strong>
+                                <p class="text-slate-400 text-[11px] mt-0.5">Tương tác trực tiếp với Sequelize ORM Models (<code>Video.findByPk()</code>, <code>video.destroy()</code>), xử lý cascade và audit log.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Chuẩn Chú Thích Mẫu Trong Code -->
+                <div class="p-6 rounded-2xl bg-cardBg border border-borderBg space-y-4">
+                    <h4 class="font-bold text-slate-200 flex items-center gap-2 text-sm uppercase tracking-wide">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                        Mẫu Triển Khai Service Chuẩn Hóa (Standard Service Implementation)
+                    </h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Mỗi hàm Service phân tách các chặng xử lý tuần tự qua <code class="text-emerald-400">// Bước 1 ... Bước N</code>, đảm bảo tính nguyên tử (atomic) và dễ dàng audit logic:
+                    </p>
+
+                    <div class="rounded-xl bg-darkBg p-4 border border-borderBg font-mono text-[11px] text-slate-300 leading-relaxed overflow-x-auto">
+                        <span class="text-purple-400">export async function</span> <span class="text-yellow-300">deleteAdminVideoService</span>(adminId: <span class="text-blue-300">number</span>, videoId: <span class="text-blue-300">number</span>, ipAddress?: <span class="text-blue-300">string</span>) {<br>
+                        &nbsp;&nbsp;<span class="text-emerald-400">// Bước 1: Tìm bài giảng theo ID trong CSDL</span><br>
+                        &nbsp;&nbsp;<span class="text-slate-400">const</span> video = <span class="text-purple-400">await</span> Video.<span class="text-blue-300">findByPk</span>(videoId);<br>
+                        &nbsp;&nbsp;<span class="text-purple-400">if</span> (!video) <span class="text-purple-400">throw new</span> <span class="text-yellow-300">Error</span>(<span class="text-green-300">'Không tìm thấy bài giảng.'</span>);<br><br>
+                        &nbsp;&nbsp;<span class="text-emerald-400">// Bước 2: Dọn dẹp dữ liệu AI liên quan (Chapters, Quiz, AI Content)</span><br>
+                        &nbsp;&nbsp;<span class="text-purple-400">await</span> VideoAiContent.<span class="text-blue-300">destroy</span>({ where: { video_id: videoId } });<br>
+                        &nbsp;&nbsp;<span class="text-purple-400">await</span> VideoChapter.<span class="text-blue-300">destroy</span>({ where: { video_id: videoId } });<br><br>
+                        &nbsp;&nbsp;<span class="text-emerald-400">// Bước 3: Xóa bản ghi video và ghi Audit Log kèm IP</span><br>
+                        &nbsp;&nbsp;<span class="text-purple-400">await</span> video.<span class="text-blue-300">destroy</span>();<br>
+                        &nbsp;&nbsp;<span class="text-purple-400">await</span> <span class="text-blue-300">logAdminAction</span>({<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;adminId, action: <span class="text-green-300">'DELETE_VIDEO'</span>, targetType: <span class="text-green-300">'video'</span>,<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;targetId: videoId, description: <span class="text-green-300">`Admin xóa video: "${video.title}"`</span>, ipAddress<br>
+                        &nbsp;&nbsp;});<br>
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. Bản Đồ File Codebase (Code Map) -->
+        <section class="space-y-6">
+            <div class="border-b border-borderBg pb-3 flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <span class="text-amber-400">3.</span> Bản Đồ File Kiến Trúc Tuần 6 (System Architecture File Map)
+                    </h3>
+                    <p class="text-xs text-slate-400">Danh mục cấu trúc tệp tin của các phân hệ bảo mật, điều khiển nghiệp vụ và giao diện quản trị</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+
+                <!-- Nhóm 1: Auth, RBAC & Bảo Mật -->
+                <div class="p-5 rounded-2xl bg-cardBg border border-borderBg space-y-3">
+                    <div class="flex items-center gap-2 text-emerald-400 font-bold uppercase tracking-wider text-xs">
+                        🛡️ Phân Hệ Xác Thực & Bảo Mật
+                    </div>
+                    <ul class="space-y-2 text-slate-300">
+                        <li class="p-2 rounded-lg bg-darkBg border border-borderBg">
+                            <strong class="text-white block font-mono text-[11px]">apps/api/src/middleware/jwtAction.ts</strong>
+                            <span class="text-slate-400 text-[11px]">Xác thực token JWT, kiểm tra <code>token_version</code> & trạng thái <code>status</code>.</span>
+                        </li>
+                        <li class="p-2 rounded-lg bg-darkBg border border-borderBg">
+                            <strong class="text-white block font-mono text-[11px]">apps/api/src/middleware/isAdmin.ts</strong>
+                            <span class="text-slate-400 text-[11px]">Phân quyền quản trị case-insensitive (chấp nhận cả <code>admin</code> và <code>ADMIN</code>).</span>
+                        </li>
+                        <li class="p-2 rounded-lg bg-darkBg border border-borderBg">
+                            <strong class="text-white block font-mono text-[11px]">apps/api/src/utils/validators/*.ts</strong>
+                            <span class="text-slate-400 text-[11px]">Bộ validator thuần hàm: <code>authValidator</code>, <code>videoValidator</code>, <code>categoryValidator</code>.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Nhóm 2: Audit Log & Quản Trị Backend -->
+                <div class="p-5 rounded-2xl bg-cardBg border border-borderBg space-y-3">
+                    <div class="flex items-center gap-2 text-indigo-400 font-bold uppercase tracking-wider text-xs">
+                        ⚙️ Backend Quản Trị & Audit Log
+                    </div>
+                    <ul class="space-y-2 text-slate-300">
+                        <li class="p-2 rounded-lg bg-darkBg border border-borderBg">
+                            <strong class="text-white block font-mono text-[11px]">apps/api/src/utils/adminLogger.ts</strong>
+                            <span class="text-slate-400 text-[11px]">Hàm ghi nhật ký chuẩn vào <code>admin_audit_logs</code> kèm địa chỉ IP client.</span>
+                        </li>
+                        <li class="p-2 rounded-lg bg-darkBg border border-borderBg">
+                            <strong class="text-white block font-mono text-[11px]">apps/api/src/controllers/adminVideoController.ts</strong>
+                            <span class="text-slate-400 text-[11px]">API Admin xem danh sách video, ẩn/hiện, xóa bài giảng vi phạm.</span>
+                        </li>
+                        <li class="p-2 rounded-lg bg-darkBg border border-borderBg">
+                            <strong class="text-white block font-mono text-[11px]">apps/api/src/controllers/adminCategoryController.ts</strong>
+                            <span class="text-slate-400 text-[11px]">API CRUD danh mục bài giảng & duyệt đề xuất của AI (<code>category_suggestions</code>).</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Nhóm 3: Giao Diện Dashboard Admin & Harness -->
+                <div class="p-5 rounded-2xl bg-cardBg border border-borderBg space-y-3">
+                    <div class="flex items-center gap-2 text-purple-400 font-bold uppercase tracking-wider text-xs">
+                        🖥️ Frontend Admin & Test Harness
+                    </div>
+                    <ul class="space-y-2 text-slate-300">
+                        <li class="p-2 rounded-lg bg-darkBg border border-borderBg">
+                            <strong class="text-white block font-mono text-[11px]">apps/admin/src/pages/videos.tsx</strong>
+                            <span class="text-slate-400 text-[11px]">Màn hình Admin quản lý bài giảng, duyệt/xóa vi phạm.</span>
+                        </li>
+                        <li class="p-2 rounded-lg bg-darkBg border border-borderBg">
+                            <strong class="text-white block font-mono text-[11px]">apps/admin/src/pages/categories.tsx</strong>
+                            <span class="text-slate-400 text-[11px]">Màn hình quản trị danh mục & duyệt gợi ý danh mục từ AI.</span>
+                        </li>
+                        <li class="p-2 rounded-lg bg-darkBg border border-borderBg">
+                            <strong class="text-white block font-mono text-[11px]">apps/api/tests/harness-week6/</strong>
+                            <span class="text-slate-400 text-[11px]">Suite test hợp đồng: <code>week6.contract.test.ts</code> & <code>readability.contract.test.ts</code>.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. Tiêu Chuẩn Nghiệm Thu & Lệnh Kiểm Tra Thực Tế -->
+        <section class="space-y-6">
+            <div class="border-b border-borderBg pb-3 flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <span class="text-emerald-400">4.</span> Tiêu Chuẩn Nghiệm Thu Kỹ Thuật (Evidence Verification)
+                    </h3>
+                    <p class="text-xs text-slate-400">Các tiêu chí kiểm chứng tự động bảo đảm tính ổn định hệ thống trước khi triển khai VPS</p>
+                </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-cardBg border border-borderBg space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="p-4 rounded-xl bg-darkBg border border-borderBg space-y-2">
+                        <span class="text-emerald-400 font-bold block">1. Kiểm thử hợp đồng & hồi quy tự động</span>
+                        <div class="font-mono text-[11px] text-slate-300 bg-cardBg p-2.5 rounded border border-borderBg">
+                            pnpm test:week3 &nbsp;<span class="text-slate-500"># MVP nền tảng (9/9 pass)</span><br>
+                            pnpm test:week5 &nbsp;<span class="text-slate-500"># AI Video & Quiz (10/10 pass)</span><br>
+                            pnpm test:week6 &nbsp;<span class="text-slate-500"># Bảo mật, RBAC & Audit Log</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-darkBg border border-borderBg space-y-2">
+                        <span class="text-indigo-400 font-bold block">2. Đảm bảo toàn bộ Monorepo Build Sạch</span>
+                        <div class="font-mono text-[11px] text-slate-300 bg-cardBg p-2.5 rounded border border-borderBg">
+                            pnpm --filter types build &nbsp;<span class="text-slate-500"># TypeScript types</span><br>
+                            pnpm --filter web lint &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-slate-500"># Sạch lỗi quotes/entities</span><br>
+                            pnpm --filter admin build &nbsp;&nbsp;<span class="text-slate-500"># Sạch lỗi unused TS6133</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/30 text-xs text-emerald-300 flex items-center gap-3">
+                    <span class="text-xl">🚀</span>
+                    <div>
+                        <strong>Sẵn sàng cho Tuần 7 (VPS Dokploy & CI/CD Pipeline):</strong> 
+                        Toàn bộ các yêu cầu bảo mật, chuẩn hóa nhật ký audit log và giao diện quản trị đã được hoàn thiện. File <code>docker-compose.dev.yml</code> và <code>.env.example</code> đã sẵn sàng phục vụ đóng gói container cho production.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-borderBg bg-cardBg/60 py-6 text-center text-xs text-slate-400">
+        LEARNOVA AI (V1) &bull; Tài liệu đặc tả kiến trúc bảo mật & vận hành hệ thống &bull; Cập nhật: 10/2026
+    </footer>
+
+</body>
+
+</html>
